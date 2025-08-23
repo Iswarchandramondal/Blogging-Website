@@ -16,7 +16,8 @@
     </header>
     <div class="form-container">
         <h2>Sign-Up</h2>
-        <form name="SignupForm" onsubmit="return validateSignupForm()" action="page2.html" method="GET">
+        <!-- <form name="SignupForm" onsubmit="return validateSignupForm()" action="page2.html" method="GET"> -->
+        <form name="SignupForm" onsubmit="return validateSignupForm()" method="POST">
             <div class="username">
                 <label for="username">Username:</label>
                 <input type="text" id="username" name="username" placeholder="Enter your username" required>
@@ -78,7 +79,7 @@
         </form>
     </div>
 
-    <script src="SignUp.js"></script>
+    <script src="signup.js"></script>
 </body>
 
 </html>

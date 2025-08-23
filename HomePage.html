@@ -30,11 +30,12 @@
     <main>
         <section class="hero">
             <div class="hero-image">
-                <img width="100px" src="assets/hero_img.png" alt="Hero Image" loading="lazy">
+                <!-- <img width="100px" src="assets/hero_img.png" alt="Hero Image" loading="lazy"> -->
+                <img src="assets/image1.jpg" alt="Carousel Image" class="carousel-image">
             </div>
             <div class="hero-button">
                 <div class="separation"></div>
-                <button class="cta-button" onclick="location.href='CreateBlog.html'">
+                <button class="cta-button" onclick="location.href='SignIn.html'">
                     Start Posting Your Own Blogs
                 </button>
             </div>
@@ -71,11 +72,58 @@
     <div class="separation"></div>
 
     <footer>
-        <div class="footer">
-            <p>&copy; 2025 Your Website | All rights reserved.</p>
+        <div class="footer-container">
+          
+            <div class="footer-section about">
+                <h3>About Us</h3>
+                <p>Welcome to our college blogging platform! Here, students and faculty share ideas, research, and campus stories.</p>
+            </div>
+    
+
+            <div class="footer-section links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="HomePage.html">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                </ul>
+            </div>
+    
+    
+            <div class="footer-section contact">
+                <h3>Contact Us</h3>
+                <p>Email: <a href="mailto: regis@iiests.ac.in"> regis@iiests.ac.in</a></p>
+                <p>Phone:  +91 (033) 2668 4561 to 63</p>
+                <p>Address: P.O. Botanic Garden, Howrah - 711 103, West Bengal, India</p>
+            </div>
+    
+            <div class="footer-section newsletter">
+                <h3>Subscribe to Our Newsletter</h3>
+                <p>Get the latest blog updates and news straight to your inbox.</p>
+                <form action="#">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+    
+
+            <div class="footer-section social">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#"><img src="assets/facebook.svg" alt="Facebook"></a>
+                    <a href="#"><img src="assets/twitter.svg" alt="Twitter"></a>
+                    <a href="#"><img src="assets/instagram.svg" alt="Instagram"></a>
+                    <!-- <a href="#"><img src="assets/linkedin.svg" alt="LinkedIn"></a> -->
+                </div>
+            </div>
+        </div>
+    
+        <div class="footer-bottom">
+            <p>&copy; 2025 College Blog | All rights reserved.</p>
         </div>
     </footer>
-
     <script src="HomePage.js"></script>
 </body>
 
