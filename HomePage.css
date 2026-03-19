@@ -106,6 +106,28 @@ body {
     background-color: #222;
 }
 
+/* Dashboard dark mode tweaks */
+.dark-mode.dashboard .sidebar {
+    background: #121212;
+    color: #ffffff;
+}
+
+.dark-mode.dashboard .sidebar-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.dark-mode.dashboard .sidebar-username {
+    color: #ffffff;
+}
+
+.dark-mode.dashboard .sidebar-menu a {
+    color: #ffffff;
+}
+
+.dark-mode.dashboard .sidebar-menu a:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
 .navdiv a {
     color: inherit;
     text-decoration: none;
@@ -131,6 +153,155 @@ body {
 .navbar button a {
     text-decoration: none;
     color: white;
+}
+
+.dark-mode-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.profile-section {
+    display: flex;
+    align-items: center;
+}
+
+.profile-container {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    user-select: none;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.profile-container:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.profile-pic {
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    object-fit: cover;
+    background: #fff;
+}
+
+.username {
+    color: #fff;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+/* Dashboard off-canvas sidebar */
+body.dashboard .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 280px;
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    transform: translateX(-110%);
+    transition: transform 0.25s ease;
+    z-index: 2000;
+    padding: 18px 16px;
+}
+
+body.dashboard .sidebar.active {
+    transform: translateX(0);
+}
+
+body.dashboard .sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    margin-bottom: 12px;
+}
+
+body.dashboard .sidebar-profile-pic {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    object-fit: cover;
+    background: #f3f3f3;
+}
+
+body.dashboard .sidebar-username {
+    font-weight: 700;
+    color: #0f172a;
+}
+
+body.dashboard .sidebar-menu {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 0 0 0;
+}
+
+body.dashboard .sidebar-menu li {
+    color: inherit;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+body.dashboard .sidebar-menu a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    color: #0f172a;
+    text-decoration: none;
+}
+
+body.dashboard .sidebar-menu a:hover {
+    background: rgba(0, 69, 138, 0.10);
+}
+
+body.dashboard .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 1500;
+}
+
+body.dashboard .overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Make dashboard hero compact (no image now) */
+body.dashboard .hero-image {
+    display: none;
+}
+
+body.dashboard .hero {
+    padding: 18px 0 0 0;
+}
+
+@media (max-width: 720px) {
+    .logo img {
+        width: 170px;
+    }
+
+    .navdiv ul {
+        gap: 12px;
+    }
+
+    ul li {
+        font-size: 16px;
+    }
 }
 
 .hero {
@@ -215,6 +386,70 @@ body {
     border-radius: 10px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     transition: transform 0.2s ease;
+}
+
+.blog-card--dynamic {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.blog-cover {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+.blog-card-body {
+    padding: 14px 14px 16px 14px;
+}
+
+.blog-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.blog-chip {
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.blog-date {
+    opacity: 0.85;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.blog-title {
+    font-size: 18px;
+    font-weight: 800;
+    margin: 0 0 6px 0;
+}
+
+.blog-author {
+    margin: 0 0 10px 0;
+    opacity: 0.9;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.blog-snippet {
+    margin: 0;
+    line-height: 1.45;
+    font-size: 14px;
+    opacity: 0.95;
 }
 
 .view-more button {

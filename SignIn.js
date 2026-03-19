@@ -42,7 +42,7 @@ async function signIn(email, password) {
         const existingMessages = document.querySelectorAll('.error-message');
         existingMessages.forEach(msg => msg.remove());
 
-        const response = await fetch('http://localhost:5500/login', {
+        const response = await fetch('/login', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -56,11 +56,13 @@ async function signIn(email, password) {
             throw new Error(data.message || 'Invalid email or password!');
         }
 
-        // Save user data to localStorage
+        // Save user data to localStorage for dashboard/homepage
+        localStorage.setItem('user', JSON.stringify(data.user));
         localStorage.setItem('username', data.user.username);
         
-        // Redirect to homepage after successful login
-        window.location.href = 'home(login).html';
+        console.log('Login successful, redirecting to dashboard...');
+        // Redirect to logged-in homepage/dashboard (absolute path)
+        window.location.assign('/HomePage_dashBoard.html');
 
         
     } catch (error) {

@@ -22,7 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         try {
-            const response = await fetch("http://localhost:5500/SignUp", {
+            const response = await fetch("/SignUp", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -39,8 +39,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 throw new Error(data.message || "Signup failed. Please try again.");
             }
 
-            alert(data.message); 
-            window.location.href = "home.html"; 
+            alert(data.message || "Signup successful!");
+            window.location.href = "/HomePage.html"; 
         } catch (error) {
             console.error("Error during signup:", error); 
             alert(error.message); 

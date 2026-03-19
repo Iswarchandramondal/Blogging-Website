@@ -33,12 +33,25 @@
             <label for="blogTitle">Title:</label>
             <input type="text" id="blogTitle" placeholder="Enter your blog title" required>
 
+            <label for="blogCategory">Category:</label>
+            <select id="blogCategory" required>
+                <option value="Technology">Technology</option>
+                <option value="Science">Science</option>
+                <option value="Education">Education</option>
+                <option value="Arts">Arts</option>
+                <option value="Other" selected>Other</option>
+            </select>
+
+            <label for="blogTags">Tags (comma separated):</label>
+            <input type="text" id="blogTags" placeholder="e.g. javascript, college, tips">
+
             <label for="blogContent">Write your blog:</label>
             <textarea id="blogContent" placeholder="Start writing here..." required></textarea>
 
             <!-- <label for="blogImage">Upload an image:</label> -->
             <label for="imageUpload">Upload an image:</label>
             <input type="file" id="imageUpload" accept="image/*">
+            <button type="button" id="removeImageBtn" class="remove-image-button">Remove image</button>
             <!-- <input type="file" id="blogImage" accept="image/*"> -->
 
             <div class="image-preview">

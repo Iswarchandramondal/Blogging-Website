@@ -187,6 +187,10 @@
 
 
 document.addEventListener("DOMContentLoaded", () => {
+    // Prevent duplicate rendering if this script runs twice
+    if (window.__dashboardInitialized) return;
+    window.__dashboardInitialized = true;
+
     // Get the user data from localStorage
     const userData = localStorage.getItem("user");
     
@@ -200,6 +204,94 @@ document.addEventListener("DOMContentLoaded", () => {
         const user = JSON.parse(userData);
         console.log("Dashboard JS is working, user data:", user);
         
+        // Dark Mode Toggle (dashboard)
+        const darkModeToggle = document.getElementById("darkModeToggle");
+        const applyDarkMode = (enabled) => {
+            document.body.classList.toggle("dark-mode", enabled);
+            if (darkModeToggle) {
+                darkModeToggle.innerText = enabled ? "☀️ Light Mode" : "🌙 Dark Mode";
+            }
+        };
+
+        applyDarkMode(localStorage.getItem("darkMode") === "enabled");
+
+        if (darkModeToggle) {
+            darkModeToggle.addEventListener("click", () => {
+                const enabled = !document.body.classList.contains("dark-mode");
+                localStorage.setItem("darkMode", enabled ? "enabled" : "disabled");
+                applyDarkMode(enabled);
+            });
+        }
+
+        function escapeHtml(value) {
+            return String(value ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return "";
+            const d = new Date(dateString);
+            if (Number.isNaN(d.getTime())) return "";
+            return d.toLocaleDateString();
+        }
+
+        function renderBlogCard(blog) {
+            const title = escapeHtml(blog.title);
+            const author = escapeHtml(blog.authorName || "Unknown");
+            const category = escapeHtml(blog.category || "");
+            const date = formatDate(blog.createdAt);
+            const snippet = escapeHtml((blog.content || "").slice(0, 160));
+            const cover = blog.coverImage ? `<img class="blog-cover" src="${escapeHtml(blog.coverImage)}" alt="Cover">` : "";
+
+            const card = document.createElement("div");
+            card.className = "blog-card blog-card--dynamic";
+            card.innerHTML = `
+                ${cover}
+                <div class="blog-card-body">
+                    <div class="blog-card-meta">
+                        <span class="blog-chip">${category}</span>
+                        <span class="blog-date">${escapeHtml(date)}</span>
+                    </div>
+                    <h3 class="blog-title">${title}</h3>
+                    <p class="blog-author">by ${author}</p>
+                    <p class="blog-snippet">${snippet}${blog.content && blog.content.length > 160 ? "..." : ""}</p>
+                </div>
+            `;
+            return card;
+        }
+
+        async function loadBlogsInto(containerId, url) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.innerHTML = "";
+            const res = await fetch(url);
+            const data = await res.json().catch(() => ({}));
+            const blogs = data.blogs || [];
+            if (!res.ok) {
+                container.innerHTML = `<div class="blog-card blog-card--dynamic">Failed to load blogs.</div>`;
+                return;
+            }
+            if (blogs.length === 0) {
+                container.innerHTML = `<div class="blog-card blog-card--dynamic">No blogs yet.</div>`;
+                return;
+            }
+            const seen = new Set();
+            blogs.forEach(b => {
+                const id = b && (b._id || b.id);
+                if (id && seen.has(id)) return;
+                if (id) seen.add(id);
+                container.appendChild(renderBlogCard(b));
+            });
+        }
+
+        // Latest blogs + my blogs
+        loadBlogsInto("latestBlogsDashboard", "/api/blogs?page=0&limit=10").catch(console.error);
+        loadBlogsInto("myBlogs", `/api/blogs/user/${encodeURIComponent(user.id)}?page=0&limit=10`).catch(console.error);
+
         // Get the username display element
         const usernameDisplay = document.getElementById("username-display");
         

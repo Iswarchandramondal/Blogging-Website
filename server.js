@@ -13,9 +13,15 @@ app.use(cors({
     methods: ['GET', 'POST'],
     allowedHeaders: ['Content-Type']
 })); 
-app.use(express.json()); 
+// Allow larger JSON payloads (e.g., base64 cover images)
+app.use(express.json({ limit: "10mb" })); 
 
 app.use(express.static(path.join(__dirname)));
+
+// Default route for root URL
+app.get("/", (req, res) => {
+    res.sendFile(path.join(__dirname, "HomePage.html"));
+});
 
 mongoose.connect("mongodb://127.0.0.1:27017/new")
   .then(() => console.log("MongoDB Connected"))
@@ -233,9 +239,13 @@ app.post("/api/blogs", async (req, res) => {
 // Get all blogs
 app.get("/api/blogs", async (req, res) => {
     try {
+        const page = Math.max(parseInt(req.query.page, 10) || 0, 0);
+        const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 10, 1), 50);
+
         const blogs = await Blog.find()
-            .sort({ createdAt: -1 })  // Sort by newest first
-            .limit(10);  // Limit to 10 posts per page
+            .sort({ createdAt: -1 }) // newest first
+            .skip(page * limit)
+            .limit(limit);
 
         res.json({
             success: true,
@@ -253,8 +263,13 @@ app.get("/api/blogs", async (req, res) => {
 // Get blogs by user
 app.get("/api/blogs/user/:userId", async (req, res) => {
     try {
+        const page = Math.max(parseInt(req.query.page, 10) || 0, 0);
+        const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 10, 1), 50);
+
         const blogs = await Blog.find({ author: req.params.userId })
-            .sort({ createdAt: -1 });
+            .sort({ createdAt: -1 })
+            .skip(page * limit)
+            .limit(limit);
 
         res.json({
             success: true,
@@ -273,6 +288,7 @@ app.use((req, res) => {
     res.status(404).send("Page not found!");
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, "0.0.0.0", () => {
     console.log(`Server running on http://localhost:${PORT}`);
+    console.log(`LAN access: http://<your-ip>:${PORT}`);
 });
